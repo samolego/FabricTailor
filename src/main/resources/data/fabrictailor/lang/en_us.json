@@ -3,6 +3,7 @@
   "command.fabrictailor.skin.set.attempt": "Trying to set the skin ... Please wait.",
   "command.fabrictailor.skin.error": "An error occurred when trying to set this skin.",
   "command.fabrictailor.skin.set.error": "There was a problem with fetching the skin.",
+  "command.fabrictailor.skin.set.error.network": "Failed to fetch the skin. FabricTailor needs an internet connection to fetch/upload skins - please check the server's internet connection and try again.",
   "command.fabrictailor.skin.set.404.url": "You have to provide URL and variant of the skin you want.",
   "command.fabrictailor.skin.set.404.path": "You have to provide file path and variant of the skin you want.",
   "command.fabrictailor.skin.set.404.playername": "You have to provide player's name.",

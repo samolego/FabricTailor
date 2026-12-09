@@ -16,6 +16,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import org.samo_lego.fabrictailor.casts.TailoredPlayer;
 import org.samo_lego.fabrictailor.mixin.accessors.AEntitySelector;
+import org.samo_lego.fabrictailor.util.Logging;
 import org.samo_lego.fabrictailor.util.SkinFetcher;
 import org.samo_lego.fabrictailor.util.TextTranslations;
 
@@ -29,11 +30,12 @@ import static net.minecraft.commands.arguments.MessageArgument.getMessage;
 import static net.minecraft.commands.arguments.MessageArgument.message;
 import static org.samo_lego.fabrictailor.FabricTailor.THREADPOOL;
 import static org.samo_lego.fabrictailor.FabricTailor.config;
-import static org.samo_lego.fabrictailor.util.SkinFetcher.fetchSkinByUrl;
-import static org.samo_lego.fabrictailor.util.SkinFetcher.setSkinFromFile;
+import static org.samo_lego.fabrictailor.util.SkinFetcher.fetchSkinByUrlResult;
+import static org.samo_lego.fabrictailor.util.SkinFetcher.setSkinFromFileResult;
 
 public class SkinCommand {
     private static final MutableComponent SKIN_SET_ERROR = TextTranslations.create("command.fabrictailor.skin.set.error").withStyle(ChatFormatting.RED);
+    private static final MutableComponent SKIN_SET_NETWORK_ERROR = TextTranslations.create("command.fabrictailor.skin.set.error.network").withStyle(ChatFormatting.RED);
     private static final MutableComponent SET_SKIN_ATTEMPT = TextTranslations.create("command.fabrictailor.skin.set.attempt");
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -111,7 +113,7 @@ public class SkinCommand {
 
         final String skinUrl = config.customSkinServer.replace("{player}", playername);
 
-        setSkin(player, () -> fetchSkinByUrl(skinUrl, useSlim));
+        setSkinResult(player, () -> fetchSkinByUrlResult(skinUrl, useSlim));
         return 1;
     }
 
@@ -119,7 +121,7 @@ public class SkinCommand {
         ServerPlayer player = context.getSource().getPlayerOrException();
         String skinUrl = getMessage(context, "skin URL").getString();
 
-        setSkin(player, () -> fetchSkinByUrl(skinUrl, useSlim));
+        setSkinResult(player, () -> fetchSkinByUrlResult(skinUrl, useSlim));
         return 1;
     }
 
@@ -136,7 +138,7 @@ public class SkinCommand {
             );
         }
 
-        setSkin(player, () -> setSkinFromFile(skinFilePath, useSlim));
+        setSkinResult(player, () -> setSkinFromFileResult(skinFilePath, useSlim));
         
         if (config.logging.skinChangeFeedback) {
             player.sendSystemMessage(TextTranslations.create("command.fabrictailor.skin.please_wait").withStyle(ChatFormatting.GOLD),
@@ -154,29 +156,47 @@ public class SkinCommand {
 
         try {
             String name = selector.findSinglePlayer(context.getSource()).getScoreboardName();
-            setSkin(player, () -> SkinFetcher.fetchSkinByName(name));
+            setSkinResult(player, () -> SkinFetcher.fetchSkinByNameResult(name));
         } catch (CommandSyntaxException e) {
             if (input == null) throw e;
-            setSkin(player, () -> SkinFetcher.fetchSkinByName(input));
+            setSkinResult(player, () -> SkinFetcher.fetchSkinByNameResult(input));
         }
 
         return 1;
     }
 
     public static void setSkin(ServerPlayer player, Supplier<Optional<Property>> skinProvider) {
+        setSkinResult(player, () -> skinProvider.get()
+                .map(SkinFetcher.FetchResult::success)
+                .orElseGet(() -> SkinFetcher.FetchResult.failure(SkinFetcher.Failure.INVALID_OR_REJECTED)));
+    }
+
+    public static void setSkinResult(ServerPlayer player, Supplier<SkinFetcher.FetchResult> skinProvider) {
         long lastChange = ((TailoredPlayer) player).fabrictailor_getLastSkinChange();
         long now = System.currentTimeMillis();
 
         if (now - lastChange > config.skinChangeTimer * 1000 || lastChange == 0) {
             if (config.logging.skinChangeFeedback) player.sendSystemMessage(SET_SKIN_ATTEMPT.withStyle(ChatFormatting.AQUA), false);
             THREADPOOL.submit(() -> {
-                var skinData = skinProvider.get();
+                SkinFetcher.FetchResult result;
+                try {
+                    result = skinProvider.get();
+                } catch (RuntimeException e) {
+                    Logging.error("Failed to fetch skin", e);
+                    result = SkinFetcher.FetchResult.failure(SkinFetcher.Failure.INVALID_OR_REJECTED);
+                }
 
-                if (skinData.isEmpty()) {
-                    player.sendSystemMessage(SKIN_SET_ERROR, false);
+                if (result == null || !result.isSuccess()) {
+                    // Network/upload failures (e.g. no internet) get their own
+                    // message instead of the generic "provide URL/name/file" style error
+                    if (result != null && result.failure() == SkinFetcher.Failure.NETWORK_OR_UPLOAD_FAILED) {
+                        player.sendSystemMessage(SKIN_SET_NETWORK_ERROR, false);
+                    } else {
+                        player.sendSystemMessage(SKIN_SET_ERROR, false);
+                    }
                 } else {
-                    ((TailoredPlayer) player).fabrictailor_setSkin(skinData.get(), true);
-                    
+                    ((TailoredPlayer) player).fabrictailor_setSkin(result.skin().get(), true);
+
                     if (config.logging.skinChangeFeedback) {
                         player.sendSystemMessage(TextTranslations.create("command.fabrictailor.skin.set.success").withStyle(ChatFormatting.GREEN), false);
                     }
