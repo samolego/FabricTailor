@@ -323,6 +323,12 @@ public class SkinFetcher {
                 reply.append(line);
             }
 
+            // Scanner swallows I/O failures as end-of-input; surface a recorded failure instead
+            IOException ioException = scanner.ioException();
+            if (ioException != null) {
+                throw ioException;
+            }
+
             return reply.toString();
         }
     }
