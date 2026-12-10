@@ -54,6 +54,7 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -64,9 +65,13 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#setSkinFromFile(java.lang.String,boolean)" tabindex="0">setSkinFromFile(String, boolean)</a></li>
+<li><a href="#setSkinFromFileResult(java.lang.String,boolean)" tabindex="0">setSkinFromFileResult(String, boolean)</a></li>
 <li><a href="#fetchSkinByUrl(java.lang.String,boolean)" tabindex="0">fetchSkinByUrl(String, boolean)</a></li>
+<li><a href="#fetchSkinByUrlResult(java.lang.String,boolean)" tabindex="0">fetchSkinByUrlResult(String, boolean)</a></li>
 <li><a href="#fetchSkinByName(java.lang.String)" tabindex="0">fetchSkinByName(String)</a></li>
+<li><a href="#fetchSkinByNameResult(java.lang.String)" tabindex="0">fetchSkinByNameResult(String)</a></li>
 <li><a href="#getSkinFromReply(java.lang.String)" tabindex="0">getSkinFromReply(String)</a></li>
+<li><a href="#getSkinFromReplyResult(java.lang.String)" tabindex="0">getSkinFromReplyResult(String)</a></li>
 </ol>
 </li>
 </ol>
@@ -88,6 +93,28 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static enum&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="SkinFetcher.Failure.html" class="type-name-link" title="enum class in org.samo_lego.fabrictailor.util">SkinFetcher.Failure</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Why fetching a skin failed.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="SkinFetcher.FetchResult.html" class="type-name-link" title="class in org.samo_lego.fabrictailor.util">SkinFetcher.FetchResult</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Result of fetching a skin: either the skin property, or the reason it failed.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -117,23 +144,37 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Sets skin by playername.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;com.mojang.authlib.properties.Property&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fetchSkinByUrl(java.lang.String,boolean)" class="member-name-link">fetchSkinByUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;skinUrl,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SkinFetcher.FetchResult.html" title="class in org.samo_lego.fabrictailor.util">SkinFetcher.FetchResult</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fetchSkinByNameResult(java.lang.String)" class="member-name-link">fetchSkinByNameResult</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;playername)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;com.mojang.authlib.properties.Property&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fetchSkinByUrl(java.lang.String,boolean)" class="member-name-link">fetchSkinByUrl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;skinUrl,
  boolean&nbsp;useSlim)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Sets skin setting from the provided URL.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SkinFetcher.FetchResult.html" title="class in org.samo_lego.fabrictailor.util">SkinFetcher.FetchResult</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fetchSkinByUrlResult(java.lang.String,boolean)" class="member-name-link">fetchSkinByUrlResult</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;skinUrl,
+ boolean&nbsp;useSlim)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;com.mojang.authlib.properties.Property&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getSkinFromReply(java.lang.String)" class="member-name-link">getSkinFromReply</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;reply)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Sets skin from reply that was got from API.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;com.mojang.authlib.properties.Property&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setSkinFromFile(java.lang.String,boolean)" class="member-name-link">setSkinFromFile</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;skinFilePath,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static <a href="SkinFetcher.FetchResult.html" title="class in org.samo_lego.fabrictailor.util">SkinFetcher.FetchResult</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getSkinFromReplyResult(java.lang.String)" class="member-name-link">getSkinFromReplyResult</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;reply)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;com.mojang.authlib.properties.Property&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setSkinFromFile(java.lang.String,boolean)" class="member-name-link">setSkinFromFile</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;skinFilePath,
  boolean&nbsp;useSlim)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Gets skin data from file.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="SkinFetcher.FetchResult.html" title="class in org.samo_lego.fabrictailor.util">SkinFetcher.FetchResult</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setSkinFromFileResult(java.lang.String,boolean)" class="member-name-link">setSkinFromFileResult</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;skinFilePath,
+ boolean&nbsp;useSlim)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -179,8 +220,17 @@ loadScripts(document, 'script');</script>
 <dd><code>skinFilePath</code> - file path</dd>
 <dd><code>useSlim</code> - whether slim format should be used</dd>
 <dt>Returns:</dt>
-<dd>property containing skin value and signature if successful, otherwise null.</dd>
+<dd>property containing skin value and signature if successful, otherwise empty.</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setSkinFromFileResult(java.lang.String,boolean)">
+<h3>setSkinFromFileResult</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SkinFetcher.FetchResult.html" title="class in org.samo_lego.fabrictailor.util">SkinFetcher.FetchResult</a></span>&nbsp;<span class="element-name">setSkinFromFileResult</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;skinFilePath,
+ boolean&nbsp;useSlim)</span></div>
 </div>
 </section>
 </li>
@@ -195,8 +245,17 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>skinUrl</code> - string url of the skin</dd>
 <dt>Returns:</dt>
-<dd>property containing skin value and signature if successful, otherwise null.</dd>
+<dd>property containing skin value and signature if successful, otherwise empty.</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fetchSkinByUrlResult(java.lang.String,boolean)">
+<h3>fetchSkinByUrlResult</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SkinFetcher.FetchResult.html" title="class in org.samo_lego.fabrictailor.util">SkinFetcher.FetchResult</a></span>&nbsp;<span class="element-name">fetchSkinByUrlResult</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;skinUrl,
+ boolean&nbsp;useSlim)</span></div>
 </div>
 </section>
 </li>
@@ -210,8 +269,16 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>playername</code> - name of the player who has the skin wanted</dd>
 <dt>Returns:</dt>
-<dd>property containing skin value and signature if successful, otherwise null.</dd>
+<dd>property containing skin value and signature if successful, otherwise empty.</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fetchSkinByNameResult(java.lang.String)">
+<h3>fetchSkinByNameResult</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="SkinFetcher.FetchResult.html" title="class in org.samo_lego.fabrictailor.util">SkinFetcher.FetchResult</a></span>&nbsp;<span class="element-name">fetchSkinByNameResult</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;playername)</span></div>
 </div>
 </section>
 </li>
@@ -226,8 +293,16 @@ Used internally only.</div>
 <dt>Parameters:</dt>
 <dd><code>reply</code> - API reply</dd>
 <dt>Returns:</dt>
-<dd>property containing skin value and signature if successful, otherwise null.</dd>
+<dd>property containing skin value and signature if successful, otherwise empty.</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getSkinFromReplyResult(java.lang.String)">
+<h3>getSkinFromReplyResult</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type"><a href="SkinFetcher.FetchResult.html" title="class in org.samo_lego.fabrictailor.util">SkinFetcher.FetchResult</a></span>&nbsp;<span class="element-name">getSkinFromReplyResult</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;reply)</span></div>
 </div>
 </section>
 </li>
