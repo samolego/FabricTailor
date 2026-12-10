@@ -12,8 +12,12 @@ public class Logging {
         LOGGER.error("{} An error occurred: {}", PREFIX, error);
     }
 
+    public static void error(String error, Throwable throwable) {
+        LOGGER.error("{} An error occurred: {}", PREFIX, error, throwable);
+    }
+
     public static void debug(String message) {
-        if (FabricTailor.config.logging.debug) {
+        if (FabricTailor.config != null && FabricTailor.config.logging.debug) {
             LOGGER.info("{} Debug: {}", PREFIX, message);
         }
     }
